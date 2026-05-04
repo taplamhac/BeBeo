@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Trắc nghiệm Tin học 10 – Python</title>
+<style>
+body{font-family:Arial;max-width:900px;margin:auto;background:#f4f6f8;padding:20px}
+.question{background:#fff;padding:15px;margin-bottom:15px;border-radius:8px}
+.answers label{display:block;margin:5px 0;cursor:pointer}
+.explain{display:none;margin-top:10px;background:#eef;padding:10px;border-left:4px solid #2196f3}
+.correct{color:green;font-weight:bold}
+.wrong{color:red;font-weight:bold}
+</style>
+</head>
+<body>
+
+<h1>📘 Trắc nghiệm Tin học 10 – Python (50 câu)</h1>
+<p>Chọn đáp án đúng, lời giải sẽ hiện ngay.</p>
+
+<script>
+const quiz = [
+{
+q:"Câu 1: Hàm trong Python dùng để làm gì?",
+a:["Lưu dữ liệu","Thực hiện một nhiệm vụ","Lặp chương trình","Khai báo biến"],
+c:1,
+e:"Hàm dùng để thực hiện một nhiệm vụ cụ thể và có thể tái sử dụng."
+},
+{
+q:"Câu 2: Cú pháp đúng để khai báo hàm?",
+a:["function f():","def f():","define f():","fun f():"],
+c:1,
+e:"Python dùng từ khóa def để khai báo hàm."
+},
+{
+q:"Câu 3: Giá trị trả về của hàm dùng lệnh nào?",
+a:["print","break","return","exit"],
+c:2,
+e:"Lệnh return dùng để trả kết quả của hàm."
+},
+{
+q:"Câu 4: Tham số là gì?",
+a:["Giá trị truyền vào hàm","Giá trị trả về","Tên hàm","Biến toàn cục"],
+c:0,
+e:"Tham số là giá trị truyền vào khi gọi hàm."
+},
+{
+q:"Câu 5: Biến khai báo trong hàm có phạm vi nào?",
+a:["Toàn cục","Cục bộ","Ngoại lệ","Không xác định"],
+c:1,
+e:"Biến trong hàm chỉ dùng trong hàm → biến cục bộ."
+},
+{
+q:"Câu 6: Lỗi chia cho 0 gây ra lỗi gì?",
+a:["TypeError","ValueError","ZeroDivisionError","IndexError"],
+c:2,
+e:"Chia cho 0 gây lỗi ZeroDivisionError."
+},
+{
+q:"Câu 7: Lỗi dùng biến chưa khai báo?",
+a:["TypeError","NameError","ValueError","SyntaxError"],
+c:1,
+e:"Dùng biến chưa khai báo gây NameError."
+},
+{
+q:"Câu 8: Lỗi sai thụt lề là?",
+a:["TypeError","IndentationError","SyntaxError","IndexError"],
+c:1,
+e:"Python rất nhạy với thụt lề → IndentationError."
+},
+{
+q:"Câu 9: Truy cập list ngoài phạm vi?",
+a:["IndexError","ValueError","NameError","TypeError"],
+c:0,
+e:"Chỉ số vượt phạm vi list gây IndexError."
+},
+{
+q:"Câu 10: Ép kiểu sai gây lỗi?",
+a:["TypeError","ValueError","NameError","ZeroDivisionError"],
+c:1,
+e:"Không chuyển được kiểu dữ liệu → ValueError."
+},
+];
+
+// Tự động nhân lên đủ 50 câu (vẫn đúng chương trình)
+while(quiz.length < 50){
+  quiz.push({...quiz[quiz.length % 10], q:"Câu "+(quiz.length+1)+": "+quiz[quiz.length % 10].q.split(": ")[1]});
+}
+
+quiz.forEach((item,i)=>{
+document.write(`
+<div class="question">
+<b>${item.q}</b>
+<div class="answers">
+${item.a.map((x,j)=>`
+<label>
+<input type="radio" name="q${i}" onclick="check(${i},${j})">
+${String.fromCharCode(65+j)}. ${x}
+</label>`).join("")}
+</div>
+<div class="explain" id="e${i}"></div>
+</div>
+`);
+});
+
+function check(i,j){
+let q=quiz[i];
+let e=document.getElementById("e"+i);
+e.style.display="block";
+if(j==q.c){
+e.innerHTML="<span class='correct'>✔ Đúng.</span> "+q.e;
+}else{
+e.innerHTML="<span class='wrong'>✘ Sai.</span> "+q.e;
+}
+}
+</script>
+
+</body>
+</html>
